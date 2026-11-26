@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部条 -->
+    <header class="topbar">
+      <span class="logo"><img class="logo-img" src="../assets/icons/32.png" alt="">大波哥视频下载助手</span>
+      <span class="ver" id="verTag" title="插件版本号，用于确认已刷新到最新版本">…</span>
+      <span class="spacer"></span>
+      <button id="btnRescan" class="icon-btn" title="重新扫描本页"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+      <button id="btnDiag" class="icon-btn" title="导出诊断信息（发给开发者排查问题）"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l4 4h-3v6h-2V7H8l4-4zM5 14h2v5h10v-5h2v7H5v-7z"/></svg></button>
+    </header>
+
+    <!-- 粘贴链接解析（支持多行批量，输入框随行数自动增高） -->
+    <div class="parse-bar">
+      <textarea id="linkInput" rows="1" placeholder="粘贴链接，支持多行批量（每行一条）&#10;抖音/快手/B站/微博/小红书/知乎/X/TikTok/西瓜" spellcheck="false"></textarea>
+      <button id="btnParse" class="primary-btn small">解析下载</button>
+    </div>
+
+    <!-- 环境提示条（内核过老 / 权限缺失时显示） -->
+    <div id="envWarn" class="env-warn" style="display:none"></div>
+
+    <!-- 统计 + 筛选 -->
+    <div class="stats-bar">
+      <span id="statText">检测中…</span>
+      <span class="spacer"></span>
+      <label class="chk"><input type="checkbox" id="filterNoWm"> 仅无水印</label>
+      <label class="chk"><input type="checkbox" id="filterAudio"> 仅含音轨</label>
+    </div>
+
+    <!-- 设置：通用嗅探 + 图片保存格式 -->
+    <div class="gen-bar">
+      <label class="chk" title="未识别网站的通用网页视频也抓（已支持平台始终抓取，默认开）"><input type="checkbox" id="filterGen"> 嗅探其它网站</label>
+      <span class="spacer"></span>
+      <label class="chk" title="抖音图集只提供 webp。选 JPG 会在扩展里转码后再落盘（3840p 实测可转）">图片
+        <select id="imgFormat">
+          <option value="jpg">JPG</option>
+          <option value="orig">原始格式</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- 列表 -->
+    <main id="list" class="list"></main>
+
+    <!-- 空态 -->
+    <div id="empty" class="empty" style="display:none">
+      <p>未检测到视频 / 图文</p>
+      <p class="hint">请打开视频或图文详情页并播放几秒，让页面加载出数据，然后点右上角「重新扫描」</p>
+      <button id="btnRescan2" class="primary-btn">强制重新扫描</button>
+    </div>
+
+    <!-- 批量工具条 -->
+    <footer class="toolbar" id="toolbar" style="display:none">
+      <div class="row">
+        <button id="btnAll" class="link-btn">全选</button>
+        <button id="btnNone" class="link-btn">反选</button>
+        <span class="spacer"></span>
+        <label class="chk">统一清晰度
+          <select id="batchQuality">
+            <option value="best">每个视频的最优档</option>
+            <option value="nowm">无水印最高</option>
+            <option value="highest">最高清晰度</option>
+          </select>
+        </label>
+      </div>
+      <button id="btnBatch" class="primary-btn big"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>下载所选（0）</button>
+      <div class="row bottom-row">
+        <button id="btnFolder" class="link-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>打开下载文件夹</button>
+        <span class="spacer"></span>
+        <span id="statusText" class="status"></span>
+      </div>
+    </footer>
+
+    <!-- 底部署名 -->
+    <div class="credit">作者VX：double166166　更多工具可联系</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

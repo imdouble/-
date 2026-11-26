@@ -1,0 +1,229 @@
+/* popup 样式 —— 深色主题，420×600 上限 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow: hidden;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #e8eaed;
+  background: #1a1d23;
+}
+
+#app { display: flex; flex-direction: column; max-height: 600px; }
+
+.spacer { flex: 1; }
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  background: #22262e;
+  border-bottom: 1px solid #2d323c;
+}
+.logo {
+  font-weight: 600; white-space: nowrap;
+  display: flex; align-items: center; gap: 5px;
+}
+/* 用扩展自己的图标做 logo：emoji（🎬）在 360 里会渲染成方块且基线错位 */
+.logo-img { width: 16px; height: 16px; border-radius: 3px; display: block; flex-shrink: 0; }
+
+/* ---------- 图标：一律用内联 SVG ----------
+ * 血的教训：360 的字体缺 ⤓（U+2913）等符号，fallback 字形的 em-box 偏下，
+ * 字符会被画到按钮**外面**（实测落在按钮下方 8px），于是用户点字符 = 点空白，
+ * 按钮完全没反应。emoji（🎬📁）同样会渲染成方块。所以所有图标走 SVG。 */
+.ico { fill: currentColor; flex-shrink: 0; display: block; width: 16px; height: 16px; }
+.icon-btn, .mini-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mini-btn.img-all { gap: 4px; }
+.primary-btn.big { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cover-fallback .ico { width: 22px; height: 22px; }
+.link-btn .ico { width: 12px; height: 12px; fill: currentColor; vertical-align: -1px; margin-right: 3px; }
+.ver {
+  font-size: 10px; color: #5c6370; background: #2d323c;
+  padding: 2px 6px; border-radius: 4px; font-family: monospace;
+  white-space: nowrap;
+}
+.page-url {
+  color: #9aa0a8; font-size: 11px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 160px;
+}
+.icon-btn {
+  background: #2d323c; color: #e8eaed; border: 0; border-radius: 6px;
+  width: 26px; height: 26px; cursor: pointer; font-size: 14px; line-height: 1;
+}
+.icon-btn:hover { background: #3a404c; }
+
+.env-warn {
+  padding: 8px 12px;
+  background: #4a3418; color: #ffce7a;
+  font-size: 12px;
+  border-bottom: 1px solid #5c4220;
+}
+
+/* ---------- 粘贴链接解析 ---------- */
+.parse-bar {
+  display: flex; gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2d323c;
+  background: #1e2229;
+}
+.parse-bar { align-items: flex-start; }
+.parse-bar input,
+.parse-bar textarea {
+  flex: 1; min-width: 0;
+  background: #2d323c; color: #e8eaed;
+  border: 1px solid #3a404c; border-radius: 6px;
+  padding: 7px 9px; font-size: 12px;
+  font-family: inherit; line-height: 1.4;
+  /* 多行批量输入：初始一行，随内容增高，到 5 行后内部滚动 */
+  resize: none;
+  min-height: 31px;
+  max-height: 112px;
+  overflow-y: auto;
+}
+.parse-bar input:focus,
+.parse-bar textarea:focus { outline: none; border-color: #4d8dff; }
+.parse-bar input::placeholder,
+.parse-bar textarea::placeholder { color: #5c6370; }
+.primary-btn.small { padding: 7px 12px; font-size: 12px; white-space: nowrap; border-radius: 6px; }
+
+/* ---------- 统计 + 筛选 ---------- */
+.stats-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  font-size: 12px; color: #9aa0a8;
+  border-bottom: 1px solid #2d323c;
+}
+.chk { display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+.chk input { accent-color: #4d8dff; }
+.gen-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; font-size: 12px; color: #9aa0a8;
+  background: #1f232b; border-bottom: 1px solid #2d323c;
+}
+.chk select {
+  background: #2d323c; color: #e8eaed; border: 1px solid #3a404c;
+  border-radius: 4px; padding: 2px 4px; font-size: 12px;
+}
+
+/* ---------- 列表 ---------- */
+.list { flex: 1; overflow-y: auto; padding: 6px 8px; }
+.list::-webkit-scrollbar { width: 6px; }
+.list::-webkit-scrollbar-thumb { background: #3a404c; border-radius: 3px; }
+
+.card {
+  display: flex; gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #22262e;
+  margin-bottom: 6px;
+}
+.card:hover { background: #262b34; }
+.card input[type=checkbox] { accent-color: #4d8dff; margin-top: 22px; flex-shrink: 0; }
+.cover {
+  width: 96px; height: 54px; flex-shrink: 0;
+  border-radius: 6px; background: #2d323c; object-fit: cover;
+}
+.cover-fallback {
+  width: 96px; height: 54px; flex-shrink: 0;
+  border-radius: 6px; background: #2d323c;
+  display: flex; align-items: center; justify-content: center;
+  color: #5c6370; font-size: 20px;
+}
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.title {
+  font-size: 13px; color: #e8eaed;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; word-break: break-all;
+}
+.meta { font-size: 11px; color: #9aa0a8; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.src-tag {
+  background: #2d323c; border-radius: 3px; padding: 1px 5px;
+  font-size: 10px; color: #8ab4f8;
+}
+.src-tag.low { color: #9aa0a8; }
+.row2 { display: flex; align-items: center; gap: 6px; }
+.variant-select {
+  flex: 1; min-width: 0;
+  background: #2d323c; color: #e8eaed;
+  border: 1px solid #3a404c; border-radius: 6px;
+  padding: 4px 6px; font-size: 12px;
+}
+.variant-select.warn { border-color: #b8863b; }
+.variant-select.dead { border-color: #6b3a3a; color: #8a8f98; }
+.mini-btn {
+  width: 30px; height: 28px; flex-shrink: 0;
+  background: #2d323c; color: #e8eaed; border: 0; border-radius: 6px;
+  cursor: pointer; font-size: 14px;
+}
+.mini-btn:hover { background: #3a404c; }
+.mini-btn.dl:hover { background: #1a5fd0; }
+.badge {
+  font-size: 10px; border-radius: 3px; padding: 1px 5px;
+}
+.badge.nowm { background: #16321f; color: #6fdc8c; }
+.badge.wm { background: #3a2020; color: #e08a8a; }
+.badge.noaudio { background: #3a2f18; color: #e0b96a; }
+
+/* ---------- 图文（图片作品）卡片 ---------- */
+.cover-wrap { position: relative; flex-shrink: 0; width: 96px; height: 54px; }
+.cover-wrap .cover { width: 100%; height: 100%; display: block; cursor: pointer; }
+.cover-wrap .cover-fallback { width: 100%; height: 100%; }
+.img-badge {
+  position: absolute; right: 3px; bottom: 3px;
+  background: rgba(0,0,0,.65); color: #fff;
+  font-size: 10px; line-height: 1; padding: 2px 5px; border-radius: 4px;
+  pointer-events: none;
+}
+.mini-btn.img-all {
+  width: auto; flex: 1; min-width: 0;
+  padding: 0 10px; font-size: 12px; white-space: nowrap;
+}
+.mini-btn.img-all:hover { background: #1a5fd0; }
+
+/* ---------- 空态 ---------- */
+.empty {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  color: #9aa0a8; padding: 20px; text-align: center;
+}
+.empty .hint { font-size: 12px; color: #5c6370; max-width: 300px; }
+
+/* ---------- 底部工具条 ---------- */
+.toolbar {
+  border-top: 1px solid #2d323c;
+  background: #22262e;
+  padding: 8px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.row { display: flex; align-items: center; gap: 10px; }
+.row.bottom-row { font-size: 12px; }
+.link-btn {
+  background: none; border: 0; color: #8ab4f8; cursor: pointer;
+  font-size: 12px; padding: 2px 4px;
+}
+.link-btn:hover { text-decoration: underline; }
+.primary-btn {
+  background: #1a5fd0; color: #fff; border: 0; border-radius: 8px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px;
+}
+.primary-btn:hover { background: #2b7fff; }
+.primary-btn:disabled { background: #3a404c; color: #6b7280; cursor: default; }
+.primary-btn.big { width: 100%; padding: 11px; font-size: 14px; }
+.status { color: #9aa0a8; font-size: 11px; text-align: right; }
+.status.ok { color: #6fdc8c; }
+.status.err { color: #e08a8a; }
+
+/* ---------- 底部署名 ---------- */
+.credit {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #6b7280;
+  border-top: 1px solid #2d323c;
+  background: #1a1d23;
+}

@@ -1,0 +1,27 @@
+# 依赖与构建产物（本项目无构建步骤，正常不需要）
+node_modules/
+package-lock.json
+
+# 本地部署/测试产生的临时目录
+tools/guide/
+_backup-unc-*/
+_deploy_backup/
+_ext_local/
+_chrome_live/
+_probe_profile/
+_profile_probe/
+
+# 诊断导出与临时数据
+vsd-diag-*.json
+_picked.json
+*.log
+
+# 打包产物
+*.crx
+*.pem
+*.zip
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini

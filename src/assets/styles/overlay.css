@@ -1,0 +1,7 @@
+/* 浮层宿主容器兜底样式（主要样式在 overlay.js 的 Shadow DOM 内） */
+#vsd-overlay-host {
+  all: unset;
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none;
+}

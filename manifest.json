@@ -1,0 +1,108 @@
+{
+  "manifest_version": 3,
+  "name": "大波哥视频下载助手",
+  "version": "3.9",
+  "description": "抓取抖音、快手、微博、小红书、知乎、西瓜、B站、X、TikTok、Instagram 的视频与图文作品，提供下载与预览。仅供个人使用，请遵守各平台服务条款。",
+  "icons": {
+    "16": "src/assets/icons/16.png",
+    "32": "src/assets/icons/32.png",
+    "48": "src/assets/icons/48.png",
+    "128": "src/assets/icons/128.png"
+  },
+  "action": {
+    "default_title": "大波哥视频下载助手",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "src/assets/icons/16.png",
+      "32": "src/assets/icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/sw/service_worker.js"
+  },
+  "permissions": [
+    "downloads",
+    "storage",
+    "scripting",
+    "activeTab",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/shared/util.js",
+        "src/shared/protocol.js",
+        "src/shared/watermark.js",
+        "src/shared/quality.js",
+        "src/shared/model.js",
+        "src/adapters/registry.js",
+        "src/adapters/base.js",
+        "src/adapters/douyin.js",
+        "src/adapters/kuaishou.js",
+        "src/adapters/weibo.js",
+        "src/adapters/xiaohongshu.js",
+        "src/adapters/zhihu.js",
+        "src/adapters/xigua.js",
+        "src/adapters/bilibili.js",
+        "src/adapters/twitter.js",
+        "src/adapters/tiktok.js",
+        "src/adapters/instagram.js",
+        "src/content/bridge_main.js",
+        "src/content/main_hooks.js",
+        "src/content/main_scan.js",
+        "src/content/main_download.js",
+        "src/content/main_entry.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content/iso_shim.js",
+        "src/content/bridge_iso.js",
+        "src/content/merge.js",
+        "src/content/overlay.js",
+        "src/content/player_modal.js",
+        "src/content/content_iso.js"
+      ],
+      "css": [
+        "src/assets/styles/overlay.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/assets/*",
+        "src/shared/*",
+        "src/adapters/*",
+        "src/content/iso_shim.js",
+        "src/content/main_entry.js",
+        "src/content/main_hooks.js",
+        "src/content/main_scan.js",
+        "src/content/main_download.js",
+        "src/content/bridge_main.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}
